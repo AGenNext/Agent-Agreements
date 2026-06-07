@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package agennext.agreements.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/AGenNext/Agent-Agreements/gen/go/agennext/agreements/v1;agreementsv1";
+
+enum AgreementStatus {
+  AGREEMENT_STATUS_UNSPECIFIED = 0;
+  AGREEMENT_STATUS_DRAFT = 1;
+  AGREEMENT_STATUS_PROPOSED = 2;
+  AGREEMENT_STATUS_REVIEWED = 3;
+  AGREEMENT_STATUS_APPROVED = 4;
+  AGREEMENT_STATUS_ACTIVE = 5;
+  AGREEMENT_STATUS_CHALLENGED = 6;
+  AGREEMENT_STATUS_SUSPENDED = 7;
+  AGREEMENT_STATUS_TERMINATED = 8;
+  AGREEMENT_STATUS_ARCHIVED = 9;
+}
+
+enum AgreementKind {
+  AGREEMENT_KIND_UNSPECIFIED = 0;
+  AGREEMENT_KIND_COMMUNITY = 1;
+  AGREEMENT_KIND_PARTNER = 2;
+  AGREEMENT_KIND_PROVIDER = 3;
+  AGREEMENT_KIND_CUSTOMER = 4;
+  AGREEMENT_KIND_REPOSITORY = 5;
+  AGREEMENT_KIND_RELEASE = 6;
+  AGREEMENT_KIND_ARTIFACT = 7;
+  AGREEMENT_KIND_SECURITY = 8;
+}
+
+message Agreement {
+  string id = 1;
+  AgreementKind kind = 2;
+  string name = 3;
+  string version = 4;
+  string owner = 5;
+  repeated string parties = 6;
+  string scope = 7;
+  repeated string commitments = 8;
+  repeated string constraints = 9;
+  repeated string evidence_requirements = 10;
+  repeated string review_requirements = 11;
+  AgreementStatus status = 12;
+  google.protobuf.Timestamp valid_from = 13;
+  google.protobuf.Timestamp valid_until = 14;
+}
+
+message AgreementCommitment {
+  string id = 1;
+  string agreement_id = 2;
+  string party = 3;
+  string obligation = 4;
+  repeated string evidence_requirements = 5;
+  repeated string constraints = 6;
+  AgreementStatus status = 7;
+}
+
+message AgreementReview {
+  string id = 1;
+  string agreement_id = 2;
+  string reviewer = 3;
+  repeated string findings = 4;
+  repeated string evidence_refs = 5;
+  bool approved = 6;
+  google.protobuf.Timestamp reviewed_at = 7;
+}
+
+message AgreementChallenge {
+  string id = 1;
+  string agreement_id = 2;
+  string raised_by = 3;
+  string reason = 4;
+  repeated string evidence_refs = 5;
+  google.protobuf.Timestamp raised_at = 6;
+}
